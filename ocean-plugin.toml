@@ -1,0 +1,30 @@
+[plugin]
+id = "com.flutterflow.designer"
+name = "FlutterFlow Designer"
+version = "0.1.0"
+description = "Drive FlutterFlow Designer (designer.flutterflow.io) from Ocean — generate, edit, and inspect Flutter app designs through the official FlutterFlow MCP server"
+author = "Vivek Yadav"
+license = "MIT"
+type = "mcp"
+min_ocean_version = "0.9.0"
+
+[activation]
+events = ["on-startup"]
+
+[contributes.commands]
+commands = [
+  { id = "flutterflow.open-designer",   label = "Open FlutterFlow Designer in browser" },
+  { id = "flutterflow.refresh-context", label = "Refresh FlutterFlow project context" },
+  { id = "flutterflow.workspace-info",  label = "Show FlutterFlow workspace info" },
+]
+
+[contributes.configuration]
+properties = [
+  { key = "api_token",  type = "string", default = "", label = "FlutterFlow API token", description = "Generate at https://app.flutterflow.io/account → API tokens. Stored locally; passed to the MCP server as FLUTTERFLOW_API_TOKEN." },
+  { key = "project_id", type = "string", default = "", label = "FlutterFlow project ID", description = "Project ID to bind. Found in the FlutterFlow project URL. Passed as FLUTTERFLOW_PROJECT." },
+  { key = "workspace_dir", type = "string", default = "~/.ocean/flutterflow-workspace", label = "Workspace directory", description = "Local folder the FlutterFlow CLI uses for cached project context. Created on first run." },
+]
+
+[permissions]
+required = ["session:metadata"]
+optional = ["network:api.flutterflow.io", "network:designer.flutterflow.io"]

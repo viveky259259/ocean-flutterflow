@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# FlutterFlow MCP server launcher — Ocean plugin wrapper.
+#
+# Ocean spawns this script with FLUTTERFLOW_API_TOKEN, FLUTTERFLOW_PROJECT,
+# and FLUTTERFLOW_WORKSPACE_DIR set in the env (configured via the plugin's
+# MCP server config — see README). The script ensures the workspace exists
+# and exec's the official FlutterFlow CLI's MCP server in stdio mode.
+
+set -euo pipefail
+
+if ! command -v flutterflow >/dev/null 2>&1; then
+  echo "ocean-flutterflow: 'flutterflow' CLI not found in PATH." >&2
+  echo "  Install: dart pub global activate flutterflow_cli" >&2
+  echo "  Docs:    https://pub.dev/packages/flutterflow_cli" >&2
+  exit 127
+fi
+
+: "${FLUTTERFLOW_API_TOKEN:?FLUTTERFLOW_API_TOKEN is required (set it in the plugin config)}"
+: "${FLUTTERFLOW_PROJECT:?FLUTTERFLOW_PROJECT is required (set it in the plugin config)}"
+
+WORKSPACE="${FLUTTERFLOW_WORKSPACE_DIR:-$HOME/.ocean/flutterflow-workspace}"
+WORKSPACE="${WORKSPACE/#\~/$HOME}"
+mkdir -p "$WORKSPACE"
+
+exec flutterflow ai mcp --workspace "$WORKSPACE"
